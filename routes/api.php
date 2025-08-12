@@ -22,6 +22,7 @@ Route::post('/signin', [AuthController::class, 'signin'***REMOVED***;
 
 // Property routes (public for testing)
 Route::get('/properties', [PropertyController::class, 'getPropertyList'***REMOVED***;
+Route::get('/properties/{id}', [PropertyController::class, 'getPropertyDetail'***REMOVED***;
 
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
