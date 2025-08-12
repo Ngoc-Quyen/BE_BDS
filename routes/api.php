@@ -23,9 +23,15 @@ Route::post('/signin', [AuthController::class, 'signin'***REMOVED***;
 // Property routes (public for testing)
 Route::get('/properties', [PropertyController::class, 'getPropertyList'***REMOVED***;
 Route::get('/properties/{id}', [PropertyController::class, 'getPropertyDetail'***REMOVED***;
+// Protected routes
+Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->group(function () {
+    Route::post('/properties', [PropertyController::class, 'createProperty'***REMOVED***;
+    Route::put('/properties/{id}', [PropertyController::class, 'updateProperty'***REMOVED***;
+    Route::delete('/properties/{id}', [PropertyController::class, 'deleteProperty'***REMOVED***;
+});
 
 // Protected routes
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'***REMOVED***;
     Route::get('/me', [AuthController::class, 'me'***REMOVED***;
 
@@ -36,6 +42,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/users/{id}', [AuthController::class, 'deleteUser'***REMOVED***;
 });
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->get('/user', function (Request $request) {
     return $request->user();
 });
