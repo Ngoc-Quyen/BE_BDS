@@ -30,6 +30,7 @@ Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->g
     Route::post('/properties', [PropertyController::class, 'createProperty'***REMOVED***;
     Route::post('/properties/{id}', [PropertyController::class, 'updateProperty'***REMOVED***;
     Route::delete('/properties/{id}', [PropertyController::class, 'deleteProperty'***REMOVED***;
+    Route::post('/properties/{id}/images', [PropertyController::class, 'uploadImages'***REMOVED***;
 
     // Auth management
     Route::post('/logout', [AuthController::class, 'logout'***REMOVED***;
