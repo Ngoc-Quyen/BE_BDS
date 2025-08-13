@@ -23,19 +23,19 @@ Route::post('/signin', [AuthController::class, 'signin'***REMOVED***;
 // Property routes (public for testing)
 Route::get('/properties', [PropertyController::class, 'getPropertyList'***REMOVED***;
 Route::get('/properties/{id}', [PropertyController::class, 'getPropertyDetail'***REMOVED***;
-// Protected routes
-Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->group(function () {
-    Route::post('/properties', [PropertyController::class, 'createProperty'***REMOVED***;
-    Route::put('/properties/{id}', [PropertyController::class, 'updateProperty'***REMOVED***;
-    Route::delete('/properties/{id}', [PropertyController::class, 'deleteProperty'***REMOVED***;
-});
 
 // Protected routes
 Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->group(function () {
+    // Property management
+    Route::post('/properties', [PropertyController::class, 'createProperty'***REMOVED***;
+    Route::post('/properties/{id}', [PropertyController::class, 'updateProperty'***REMOVED***;
+    Route::delete('/properties/{id}', [PropertyController::class, 'deleteProperty'***REMOVED***;
+
+    // Auth management
     Route::post('/logout', [AuthController::class, 'logout'***REMOVED***;
     Route::get('/me', [AuthController::class, 'me'***REMOVED***;
 
-    // User management routes
+    // User management
     Route::get('/users', [AuthController::class, 'getUserList'***REMOVED***;
     Route::get('/users/{id}', [AuthController::class, 'getUserDetail'***REMOVED***;
     Route::put('/users/{id}', [AuthController::class, 'updateUser'***REMOVED***;
