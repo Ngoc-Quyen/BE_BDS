@@ -55,7 +55,7 @@ class AuthController extends Controller
         } catch (\App\Exceptions\Auth\AuthenticationException $e) {
             return $this->response('error', $e->getMessage(), $e->getCode());
         } catch (\Exception $e) {
-            return $this->response('error', 'Đăng nhập thất bại', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Đăng nhập thất bại', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -80,7 +80,7 @@ class AuthController extends Controller
 
             return $this->response('success', 'Đăng ký thành công', 201, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Đăng ký thất bại', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Đăng ký thất bại', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -100,7 +100,7 @@ class AuthController extends Controller
 
             return $this->response('success', 'Đăng xuất thành công', 200, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Đăng xuất thất bại', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Đăng xuất thất bại', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -121,9 +121,9 @@ class AuthController extends Controller
                 'email' => $user->email,
             ];
 
-            return $this->response('success', 'Lấy thông tin thành công', 200, ['user' => $userData***REMOVED***;
+            return $this->response('success', 'Lấy thông tin thành công', 200, ['user' => $userData]);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể lấy thông tin người dùng', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể lấy thông tin người dùng', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -136,13 +136,13 @@ class AuthController extends Controller
             $validated = $request->validate([
                 'per_page' => 'sometimes|integer|min:1|max:100',
                 'search' => 'sometimes|string|max:255',
-            ***REMOVED***;
+            ]);
 
             $users = app(\App\Repositories\AuthRepository::class)->getUserList($request);
 
             return $this->response('success', 'Lấy danh sách thành công', 200, $users);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể lấy danh sách người dùng', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể lấy danh sách người dùng', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -162,9 +162,9 @@ class AuthController extends Controller
                 return $this->response('error', 'Không tìm thấy người dùng', 404);
             }
 
-            return $this->response('success', 'Lấy thông tin thành công', 200, ['user' => $user***REMOVED***;
+            return $this->response('success', 'Lấy thông tin thành công', 200, ['user' => $user]);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể lấy thông tin người dùng', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể lấy thông tin người dùng', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -182,7 +182,7 @@ class AuthController extends Controller
                 'name' => 'sometimes|string|max:255',
                 'email' => 'sometimes|email|unique:users,email,' . $id,
                 'password' => 'sometimes|string|min:6',
-            ***REMOVED***;
+            ]);
 
             $success = app(\App\Repositories\AuthRepository::class)->updateUser($id, $validated);
 
@@ -192,7 +192,7 @@ class AuthController extends Controller
 
             return $this->response('success', 'Cập nhật thành công', 200);
         } catch (\Exception $e) {
-            return $this->response('error', 'Cập nhật thất bại', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Cập nhật thất bại', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -214,7 +214,7 @@ class AuthController extends Controller
 
             return $this->response('success', 'Xóa thành công', 200);
         } catch (\Exception $e) {
-            return $this->response('error', 'Xóa thất bại', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Xóa thất bại', 500, ['message' => $e->getMessage()]);
         }
     }
 }

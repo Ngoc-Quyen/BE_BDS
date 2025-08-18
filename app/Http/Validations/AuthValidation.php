@@ -41,7 +41,7 @@ class AuthValidation
             'password.required' => 'Password là bắt buộc',
             'password.string' => 'Password phải là chuỗi',
             'password.max' => 'Password không được vượt quá 255 ký tự',
-        ***REMOVED***;
+        ]);
     }
 
     /**
@@ -82,7 +82,7 @@ class AuthValidation
             'password.string' => 'Password phải là chuỗi',
             'password.min' => 'Password phải có ít nhất 6 ký tự',
             'password.max' => 'Password không được vượt quá 255 ký tự',
-        ***REMOVED***;
+        ]);
     }
 
     /**
@@ -111,6 +111,6 @@ class AuthValidation
             'password.required' => 'Password là bắt buộc',
             'password.string' => 'Password phải là chuỗi',
             'password.max' => 'Password không được vượt quá 255 ký tự',
-        ***REMOVED***;
+        ]);
     }
 }

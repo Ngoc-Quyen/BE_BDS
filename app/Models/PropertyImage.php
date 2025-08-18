@@ -91,10 +91,10 @@ class PropertyImage extends Model
         // Remove primary from other images of the same property
         $this->property->images()
             ->where('id', '!=', $this->id)
-            ->update(['is_primary' => false***REMOVED***;
+            ->update(['is_primary' => false]);
 
         // Set this image as primary
-        $this->update(['is_primary' => true***REMOVED***;
+        $this->update(['is_primary' => true]);
     }
 
     /**
@@ -102,7 +102,7 @@ class PropertyImage extends Model
      */
     public function removePrimary()
     {
-        $this->update(['is_primary' => false***REMOVED***;
+        $this->update(['is_primary' => false]);
     }
 
     /**
@@ -117,8 +117,8 @@ class PropertyImage extends Model
 
         if ($previousImage) {
             $tempOrder = $this->sort_order;
-            $this->update(['sort_order' => $previousImage->sort_order***REMOVED***;
-            $previousImage->update(['sort_order' => $tempOrder***REMOVED***;
+            $this->update(['sort_order' => $previousImage->sort_order]);
+            $previousImage->update(['sort_order' => $tempOrder]);
         }
     }
 
@@ -134,8 +134,8 @@ class PropertyImage extends Model
 
         if ($nextImage) {
             $tempOrder = $this->sort_order;
-            $this->update(['sort_order' => $nextImage->sort_order***REMOVED***;
-            $nextImage->update(['sort_order' => $tempOrder***REMOVED***;
+            $this->update(['sort_order' => $nextImage->sort_order]);
+            $nextImage->update(['sort_order' => $tempOrder]);
         }
     }
 }

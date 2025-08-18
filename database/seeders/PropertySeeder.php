@@ -191,7 +191,7 @@ class PropertySeeder extends Seeder
         foreach ($properties as $propertyData) {
             // Tách images ra khỏi property data
             $images = $propertyData['images'];
-            unset($propertyData['images'***REMOVED***;
+            unset($propertyData['images']);
 
             // Tạo property
             $property = Property::create($propertyData);
@@ -200,10 +200,10 @@ class PropertySeeder extends Seeder
             foreach ($images as $imageData) {
                 $property->images()->create([
                     'image_path' => $imageData['image_path'],
-                    'image_name' => basename($imageData['image_path'***REMOVED***,
+                    'image_name' => basename($imageData['image_path']),
                     'is_primary' => $imageData['is_primary'],
                     'sort_order' => $imageData['id'] % 10, // Sử dụng ID để tạo sort_order
-                ***REMOVED***;
+                ]);
             }
         }
 

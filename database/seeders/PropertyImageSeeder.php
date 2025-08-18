@@ -43,7 +43,7 @@ class PropertyImageSeeder extends Seeder
                     'image_name' => basename($imagePath),
                     'is_primary' => $i === 0, // Image đầu tiên là primary
                     'sort_order' => $i,
-                ***REMOVED***;
+                ]);
             }
         }
 

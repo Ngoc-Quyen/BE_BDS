@@ -177,7 +177,7 @@ class PropertyValidation
             'images.*.image' => 'File phải là hình ảnh',
             'images.*.mimes' => 'Hình ảnh phải có định dạng: jpeg, png, jpg, gif, webp',
             'images.*.max' => 'Kích thước hình ảnh không được vượt quá 5MB',
-        ***REMOVED***;
+        ]);
     }
 
     /**
@@ -258,7 +258,7 @@ class PropertyValidation
             ],
             'longitude' => [
                 'sometimes',
-                'numeric',  
+                'numeric',
             ],
             'year_built' => [
                 'sometimes',
@@ -322,7 +322,7 @@ class PropertyValidation
             'contact_phone.max' => 'Số điện thoại không được vượt quá 20 ký tự',
             'contact_email.email' => 'Email không đúng định dạng',
             'contact_email.max' => 'Email không được vượt quá 255 ký tự',
-        ***REMOVED***;
+        ]);
     }
 
     /**
@@ -355,6 +355,6 @@ class PropertyValidation
             'images.*.image' => 'File phải là hình ảnh',
             'images.*.mimes' => 'Hình ảnh phải có định dạng: jpeg, png, jpg, gif, webp',
             'images.*.max' => 'Kích thước hình ảnh không được vượt quá 5MB',
-        ***REMOVED***;
+        ]);
     }
 }

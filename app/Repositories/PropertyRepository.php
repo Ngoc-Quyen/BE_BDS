@@ -29,7 +29,7 @@ class PropertyRepository extends BaseRepository
                     ->orderBy('is_primary', 'desc')
                     ->orderBy('sort_order', 'asc');
             },
-        ***REMOVED***;
+        ]);
 
         // Apply filters if provided
         if ($request->has('city') && $request->city) {
@@ -115,7 +115,7 @@ class PropertyRepository extends BaseRepository
                     ->orderBy('is_primary', 'desc')
                     ->orderBy('sort_order', 'asc');
             },
-        ***REMOVED***
+        ])
             ->select(
                 'id',
                 'title',
@@ -206,7 +206,7 @@ class PropertyRepository extends BaseRepository
         $images = $data['images'] ?? [];
 
         $propertyData = $data;
-        unset($propertyData['images'***REMOVED***;
+        unset($propertyData['images']);
 
         $propertyData = array_filter($propertyData, function ($value) {
             return $value !== null && $value !== '';
@@ -228,7 +228,7 @@ class PropertyRepository extends BaseRepository
                     'image_name' => $uploadedFile->getClientOriginalName(),
                     'is_primary' => ($index === 0), // First image is primary
                     'sort_order' => ($index + 1),
-                ***REMOVED***;
+                ]);
             }
         }
 
@@ -312,7 +312,7 @@ class PropertyRepository extends BaseRepository
                     'image_name' => $uploadedFile->getClientOriginalName(),
                     'is_primary' => false, // New images are not primary
                     'sort_order' => $maxSortOrder + $index + 1,
-                ***REMOVED***;
+                ]);
             }
         }
 
@@ -352,13 +352,13 @@ class PropertyRepository extends BaseRepository
         if ($image->is_primary) {
             $firstImage = $property->images()->orderBy('sort_order', 'asc')->first();
             if ($firstImage) {
-                $firstImage->update(['is_primary' => true***REMOVED***;
+                $firstImage->update(['is_primary' => true]);
             }
         }
 
         $remainingImages = $property->images()->orderBy('sort_order', 'asc')->get();
         foreach ($remainingImages as $index => $remainingImage) {
-            $remainingImage->update(['sort_order' => $index + 1***REMOVED***;
+            $remainingImage->update(['sort_order' => $index + 1]);
         }
 
         return true;

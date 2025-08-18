@@ -107,8 +107,8 @@ class AuthRepository extends BaseRepository
     public function createUser(array $data): object
     {
         // Hash password if provided
-        if (isset($data['password'***REMOVED***) {
-            $data['password'] = Hash::make($data['password'***REMOVED***;
+        if (isset($data['password'])) {
+            $data['password'] = Hash::make($data['password']);
         }
 
         return $this->model->create($data);
@@ -123,8 +123,8 @@ class AuthRepository extends BaseRepository
     public function updateUser($id, array $data): bool
     {
         // Hash password if provided
-        if (isset($data['password'***REMOVED***) {
-            $data['password'] = Hash::make($data['password'***REMOVED***;
+        if (isset($data['password'])) {
+            $data['password'] = Hash::make($data['password']);
         }
 
         return $this->update($id, $data);

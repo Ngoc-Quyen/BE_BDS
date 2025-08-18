@@ -203,7 +203,7 @@ class Property extends Model
      */
     public function scopeByPriceRange($query, $minPrice, $maxPrice)
     {
-        return $query->whereBetween('price', [$minPrice, $maxPrice***REMOVED***;
+        return $query->whereBetween('price', [$minPrice, $maxPrice]);
     }
 
     /**
@@ -211,6 +211,6 @@ class Property extends Model
      */
     public function scopeByAreaRange($query, $minArea, $maxArea)
     {
-        return $query->whereBetween('area', [$minArea, $maxArea***REMOVED***;
+        return $query->whereBetween('area', [$minArea, $maxArea]);
     }
 }

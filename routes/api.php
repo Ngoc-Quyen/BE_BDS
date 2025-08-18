@@ -17,33 +17,33 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Public routes
-Route::post('/login', [AuthController::class, 'login'***REMOVED***;
-Route::post('/signin', [AuthController::class, 'signin'***REMOVED***;
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/signin', [AuthController::class, 'signin']);
 
 // Property routes (public for testing)
-Route::get('/properties', [PropertyController::class, 'getPropertyList'***REMOVED***;
-Route::get('/properties/{id}', [PropertyController::class, 'getPropertyDetail'***REMOVED***;
+Route::get('/properties', [PropertyController::class, 'getPropertyList']);
+Route::get('/properties/{id}', [PropertyController::class, 'getPropertyDetail']);
 
 // Protected routes
-Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->group(function () {
+Route::middleware([\App\Http\Middleware\ApiAuthentication::class])->group(function () {
     // Property management
-    Route::post('/properties', [PropertyController::class, 'createProperty'***REMOVED***;
-    Route::post('/properties/{id}', [PropertyController::class, 'updateProperty'***REMOVED***;
-    Route::delete('/properties/{id}', [PropertyController::class, 'deleteProperty'***REMOVED***;
-    Route::post('/properties/{id}/images', [PropertyController::class, 'uploadImages'***REMOVED***;
-    Route::delete('/properties/{id}/images/{image_id}', [PropertyController::class, 'deleteImage'***REMOVED***;
+    Route::post('/properties', [PropertyController::class, 'createProperty']);
+    Route::post('/properties/{id}', [PropertyController::class, 'updateProperty']);
+    Route::delete('/properties/{id}', [PropertyController::class, 'deleteProperty']);
+    Route::post('/properties/{id}/images', [PropertyController::class, 'uploadImages']);
+    Route::delete('/properties/{id}/images/{image_id}', [PropertyController::class, 'deleteImage']);
 
     // Auth management
-    Route::post('/logout', [AuthController::class, 'logout'***REMOVED***;
-    Route::get('/me', [AuthController::class, 'me'***REMOVED***;
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/me', [AuthController::class, 'me']);
 
     // User management
-    Route::get('/users', [AuthController::class, 'getUserList'***REMOVED***;
-    Route::get('/users/{id}', [AuthController::class, 'getUserDetail'***REMOVED***;
-    Route::put('/users/{id}', [AuthController::class, 'updateUser'***REMOVED***;
-    Route::delete('/users/{id}', [AuthController::class, 'deleteUser'***REMOVED***;
+    Route::get('/users', [AuthController::class, 'getUserList']);
+    Route::get('/users/{id}', [AuthController::class, 'getUserDetail']);
+    Route::put('/users/{id}', [AuthController::class, 'updateUser']);
+    Route::delete('/users/{id}', [AuthController::class, 'deleteUser']);
 });
 
-Route::middleware([\App\Http\Middleware\ApiAuthentication::class***REMOVED***->get('/user', function (Request $request) {
+Route::middleware([\App\Http\Middleware\ApiAuthentication::class])->get('/user', function (Request $request) {
     return $request->user();
 });

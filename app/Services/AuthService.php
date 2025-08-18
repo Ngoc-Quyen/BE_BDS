@@ -25,7 +25,7 @@ class AuthService
     {
         try {
             // Validate authentication
-            $user = $this->authRepository->authenticateUser($credentials['email'], $credentials['password'***REMOVED***;
+            $user = $this->authRepository->authenticateUser($credentials['email'], $credentials['password']);
 
             if (! $user) {
                 throw new AuthenticationException('Thông tin đăng nhập không chính xác.');

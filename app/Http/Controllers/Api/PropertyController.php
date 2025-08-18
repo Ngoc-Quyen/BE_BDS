@@ -41,7 +41,7 @@ class PropertyController extends Controller
 
             return $this->response('success', 'Lấy danh sách bất động sản thành công', 200, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể lấy danh sách bất động sản', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể lấy danh sách bất động sản', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -55,7 +55,7 @@ class PropertyController extends Controller
 
             return $this->response('success', 'Lấy chi tiết bất động sản thành công', 200, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể lấy chi tiết bất động sản', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể lấy chi tiết bất động sản', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -68,7 +68,7 @@ class PropertyController extends Controller
             $validator = $this->propertyValidation->validateCreateProperty($request);
 
             if ($validator->fails()) {
-                return $this->response('error', 'Dữ liệu không hợp lệ', 422, ['errors' => $validator->errors()***REMOVED***;
+                return $this->response('error', 'Dữ liệu không hợp lệ', 422, ['errors' => $validator->errors()]);
             }
 
             $validated = $validator->validated();
@@ -84,12 +84,12 @@ class PropertyController extends Controller
                 'year_built',
                 'features',
                 'contact_email',
-            ***REMOVED***, $validated);
+            ]), $validated);
             $result = $this->propertyService->createProperty($data);
 
             return $this->response('success', 'Tạo bất động sản thành công', 201, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể tạo bất động sản', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể tạo bất động sản', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -102,7 +102,7 @@ class PropertyController extends Controller
             $validator = $this->propertyValidation->validateUpdateProperty($request);
 
             if ($validator->fails()) {
-                return $this->response('error', 'Dữ liệu không hợp lệ', 422, ['errors' => $validator->errors()***REMOVED***;
+                return $this->response('error', 'Dữ liệu không hợp lệ', 422, ['errors' => $validator->errors()]);
             }
 
             $validated = $validator->validated();
@@ -118,7 +118,7 @@ class PropertyController extends Controller
                 'year_built',
                 'features',
                 'contact_email',
-            ***REMOVED***, $validated);
+            ]), $validated);
             $result = $this->propertyService->updateProperty($id, $data);
 
             if (! $result) {
@@ -127,7 +127,7 @@ class PropertyController extends Controller
 
             return $this->response('success', 'Cập nhật bất động sản thành công', 200, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể cập nhật bất động sản', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể cập nhật bất động sản', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -145,7 +145,7 @@ class PropertyController extends Controller
 
             return $this->response('success', 'Xóa bất động sản thành công', 200);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể xóa bất động sản', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể xóa bất động sản', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -158,11 +158,11 @@ class PropertyController extends Controller
             $validator = $this->propertyValidation->validateUploadImages($request);
 
             if ($validator->fails()) {
-                return $this->response('error', 'Dữ liệu không hợp lệ', 422, ['errors' => $validator->errors()***REMOVED***;
+                return $this->response('error', 'Dữ liệu không hợp lệ', 422, ['errors' => $validator->errors()]);
             }
 
             $validated = $validator->validated();
-            $result = $this->propertyService->uploadImages($id, $validated['images'***REMOVED***;
+            $result = $this->propertyService->uploadImages($id, $validated['images']);
 
             if (! $result) {
                 return $this->response('error', 'Không tìm thấy bất động sản', 404);
@@ -170,7 +170,7 @@ class PropertyController extends Controller
 
             return $this->response('success', 'Tải ảnh thành công', 200, $result);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể upload ảnh', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể upload ảnh', 500, ['message' => $e->getMessage()]);
         }
     }
 
@@ -188,7 +188,7 @@ class PropertyController extends Controller
 
             return $this->response('success', 'Xóa ảnh thành công', 200);
         } catch (\Exception $e) {
-            return $this->response('error', 'Không thể xóa ảnh', 500, ['message' => $e->getMessage()***REMOVED***;
+            return $this->response('error', 'Không thể xóa ảnh', 500, ['message' => $e->getMessage()]);
         }
     }
 }

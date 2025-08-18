@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class () extends Migration {
+return new class() extends Migration {
     /**
      * Run the migrations.
      */
@@ -14,8 +14,8 @@ return new class () extends Migration {
             $table->id();
             $table->string('title')->comment('Tiêu đề bất động sản');
             $table->text('description')->nullable()->comment('Mô tả chi tiết');
-            $table->enum('property_type', ['apartment', 'house', 'villa', 'office', 'land'***REMOVED***->comment('Loại bất động sản');
-            $table->enum('status', ['available', 'sold', 'rented', 'pending'***REMOVED***->default('available')->comment('Trạng thái');
+            $table->enum('property_type', ['apartment', 'house', 'villa', 'office', 'land'])->comment('Loại bất động sản');
+            $table->enum('status', ['available', 'sold', 'rented', 'pending'])->default('available')->comment('Trạng thái');
             $table->decimal('price', 15, 2)->comment('Giá bán/cho thuê');
             $table->decimal('area', 10, 2)->comment('Diện tích (m²)');
             $table->integer('bedrooms')->default(0)->comment('Số phòng ngủ');
@@ -43,9 +43,9 @@ return new class () extends Migration {
             $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
 
             // Indexes
-            $table->index(['property_type', 'status'***REMOVED***;
-            $table->index(['city', 'district'***REMOVED***;
-            $table->index(['price', 'area'***REMOVED***;
+            $table->index(['property_type', 'status']);
+            $table->index(['city', 'district']);
+            $table->index(['price', 'area']);
             $table->index('created_by');
         });
     }

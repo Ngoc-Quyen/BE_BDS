@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
                 'name' => 'Nguyen Van A',
                 'email' => 'user@example.com',
                 'password' => Hash::make('password123'),
-            ***REMOVED***;
+            ]);
         }
 
         if (! User::where('email', 'admin@example.com')->exists()) {
@@ -27,7 +27,7 @@ class UserSeeder extends Seeder
                 'name' => 'Admin User',
                 'email' => 'admin@example.com',
                 'password' => Hash::make('admin123'),
-            ***REMOVED***;
+            ]);
         }
 
         $this->command->info('UserSeeder completed successfully.');
